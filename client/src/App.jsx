@@ -1,122 +1,112 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import Plot from 'react-plotly.js';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [inputs, setInputs] = useState({
+    surface: '',
+    bedrooms: '',
+    restrooms: ''
+  });
+  const [multipleInputs, setMultipleInputs] = useState({
+    surface: [],
+    bedrooms: [],
+    restrooms: []
+  });
+
+  const [prediction, setPrediction] = useState(null);
+  const [graph, setGraph] = useState(null);
+
+  const handleChange = (e) => {
+    setInputs({
+      ...inputs,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const response = await fetch('http://localhost:5000/predict', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(multipleInputs)
+    });
+
+    const data = await response.json();
+ 
+    console.log(data.prediction)
+    setPrediction(data.prediction);
+
+    const graph = JSON.parse(data.graph);
+    setGraph(graph);
+  };
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    if(!inputs.surface || !inputs.bedrooms || !inputs.restrooms) return;
+    setMultipleInputs({
+      surface: [...multipleInputs.surface, inputs.surface],
+      bedrooms: [...multipleInputs.bedrooms, inputs.bedrooms],
+      restrooms: [...multipleInputs.restrooms, inputs.restrooms]
+    });
+    setInputs({
+      surface: '',
+      bedrooms: '',
+      restrooms: ''
+    });
+    
+
+    // Lógica adicional si se requiere
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className="App">
+      <h1>Housing Price Prediction</h1>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="surface">Surface:</label>
+        <input type="text" id="surface" name="surface" value={inputs.surface} onChange={handleChange} />
+
+        <label htmlFor="bedrooms">Bedrooms:</label>
+        <input type="text" id="bedrooms" name="bedrooms" value={inputs.bedrooms} onChange={handleChange} />
+
+        <label htmlFor="restrooms">Restrooms:</label>
+        <input type="text" id="restrooms" name="restrooms" value={inputs.restrooms} onChange={handleChange} />
+
+        <button onClick={handleSave}>Save</button>
+        <button type="submit">Predict</button>
+      </form>
+      {multipleInputs.surface.length > 0 && (
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+          <h2>Multiple Inputs</h2>
           <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
+            {multipleInputs.surface.map((surface, index) => (
+              <li key={index}>
+                <p>Surface: {surface} | Bedrooms: {multipleInputs.bedrooms[index]} | Restrooms: {multipleInputs.restrooms[index]}</p>
+              </li>
+            ))}
           </ul>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+      )}
+      {prediction && (
+        <section className="prediction">
+        <h2>Predicted Price: </h2>
+        {prediction.map((price, index) => (
+          <p key={index}>{parseFloat(price).toFixed(2)}€</p>
+        ))}
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      )}
+
+      {graph && (
+        <Plot
+          data={graph.data}
+          layout={graph.layout}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
