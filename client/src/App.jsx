@@ -28,6 +28,9 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    console.log("Estamoooooooos en el haaaaaadnleSumit");
+    
+
     const url = new URL("http://localhost:5000/predict");
         url.searchParams.set("surface", surface);
         url.searchParams.set("bedrooms", bedrooms);
@@ -38,8 +41,7 @@ function App() {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(multipleInputs)
+      }
     });
 
     const data = await response.json();
@@ -58,7 +60,7 @@ function App() {
       surface: [...multipleInputs.surface, inputs.surface],
       bedrooms: [...multipleInputs.bedrooms, inputs.bedrooms],
       restrooms: [...multipleInputs.restrooms, inputs.restrooms],
-      location: [...multipleInputs.location_name, inputs.location_name]
+      location_name: [...multipleInputs.location_name, inputs.location_name]
     });
     setInputs({
       surface: '',
@@ -84,11 +86,11 @@ function App() {
         <label htmlFor="restrooms">Restrooms:</label>
         <input type="text" id="restrooms" name="restrooms" value={inputs.restrooms} onChange={handleChange} />
 
-         <label htmlFor="restrooms">Location:</label>
-        <input type="text" id="location" name="location_name" value={inputs.location_name} onChange={handleChange} />
+         <label htmlFor="location_name">Location:</label>
+        <input type="text" id="location_name" name="location_name" value={inputs.location_name} onChange={handleChange} />
 
         <button onClick={handleSave}>Save</button>
-        <button type="submit">Predict</button>
+        <button onClick={handleSubmit} type="submit">Predict</button>
       </form>
       {multipleInputs.surface.length > 0 && (
         <div>
