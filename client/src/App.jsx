@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Plot from 'react-plotly.js';
 import './App.css';
+import locations from './location.json';
 
 const emptyInputs = { surface: '', bedrooms: '', restrooms: '', location_name: '' };
 const euro = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
@@ -25,7 +26,7 @@ const fields = [
   { name: 'surface', label: 'Superficie', icon: 'ruler', placeholder: 'Ej. 80', unit: 'm²', type: 'number', min: 1 },
   { name: 'bedrooms', label: 'Habitaciones', icon: 'bed', placeholder: 'Ej. 3', type: 'number', min: 0 },
   { name: 'restrooms', label: 'Baños', icon: 'bath', placeholder: 'Ej. 2', type: 'number', min: 0 },
-  { name: 'location_name', label: 'Ubicación', icon: 'pin', placeholder: 'Ej. Madrid', type: 'text' },
+  { name: 'location_name', label: 'Ubicación', icon: 'pin', placeholder: 'Selecciona una provincia', type: 'select', options: locations },
 ];
 
 function App() {
@@ -98,28 +99,28 @@ function App() {
       <main id="inicio" className="page">
         <section className="hero">
           <div className="hero-copy">
-            <span className="eyebrow"><span className="eyebrow-line" /> INTELIGENCIA INMOBILIARIA</span>
-            <h1>¿Cuánto cuesta<br className="desktop-break" /> <em>vivir aquí?</em></h1>
-            <p>Estima el precio mensual de una vivienda de alquiler a partir de sus características y un modelo predictivo de datos.</p>
+            <span className="eyebrow"><span className="eyebrow-line" /> ESTIMADOR DE ALQUILER</span>
+            <h1>¿Cuánto cuesta<br className="desktop-break" /> <em>tu alquiler?</em></h1>
+            <p>Calcula el alquiler mensual de una vivienda según su provincia, superficie, habitaciones y baños, con un modelo entrenado con unas 94.000 viviendas.</p>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <svg viewBox="0 0 340 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="226" cy="91" r="79" fill="#dcebe1"/>
-              <path d="M38 160h268M72 169h209" stroke="#9db9a5" strokeWidth="1.4" strokeLinecap="round"/>
-              <path d="M76 85l65-48 65 48v75H76z" fill="#f9f6ec" stroke="#225442" strokeWidth="2" strokeLinejoin="round"/>
-              <path d="M141 37l65 48 53-26-65-43z" fill="#6b9b80" stroke="#225442" strokeWidth="2" strokeLinejoin="round"/>
-              <path d="M206 85l53-26v101h-53z" fill="#a9c8b3" stroke="#225442" strokeWidth="2" strokeLinejoin="round"/>
-              <path d="M68 90l73-54 73 54" stroke="#225442" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-              <rect x="92" y="99" width="28" height="30" rx="2" fill="#dcebe1" stroke="#225442" strokeWidth="1.6"/>
-              <path d="M106 99v30m-14-15h28" stroke="#225442" strokeWidth="1.4"/>
-              <rect x="155" y="99" width="27" height="30" rx="2" fill="#dcebe1" stroke="#225442" strokeWidth="1.6"/>
-              <path d="M168.5 99v30m-13.5-15h27" stroke="#225442" strokeWidth="1.4"/>
-              <path d="M130 160v-32h19v32" fill="#c58360" stroke="#225442" strokeWidth="1.6" strokeLinejoin="round"/>
-              <path d="M225 105l17-8v27l-17 8z" fill="#e9f2e9" stroke="#225442" strokeWidth="1.5"/>
-              <path d="M48 160v-35m0 15c-20-2-22-20-20-28 15 1 24 11 20 28zm0-6c18-1 26-15 25-26-15 1-24 10-25 26z" fill="#82aa91" stroke="#225442" strokeWidth="1.5" strokeLinejoin="round"/>
-              <rect x="242" y="22" width="76" height="51" rx="10" fill="#fff" stroke="#c5d8ca"/>
-              <path d="M253 61h54" stroke="#d7e3da" strokeLinecap="round"/>
-              <rect x="255" y="48" width="8" height="13" rx="2" fill="#a9c8b3"/><rect x="269" y="40" width="8" height="21" rx="2" fill="#82aa91"/><rect x="283" y="45" width="8" height="16" rx="2" fill="#6b9b80"/><rect x="297" y="32" width="8" height="29" rx="2" fill="#225442"/>
+            <svg viewBox="22 6 296 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="190" cy="92" r="80" fill="#f6c4d9"/>
+              <path d="M30 162h280" stroke="#d98db0" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M76 86v76h140V86" fill="#fff8f3" stroke="#64213f" strokeWidth="2" strokeLinejoin="round"/>
+              <path d="M204 76V30h14v57" fill="#fff8f3" stroke="#64213f" strokeWidth="2" strokeLinejoin="round"/>
+              <path d="M64 90 146 28l82 62z" fill="#e79ab9" stroke="#64213f" strokeWidth="2" strokeLinejoin="round"/>
+              <rect x="92" y="100" width="28" height="30" rx="3" fill="#fbe0ec" stroke="#64213f" strokeWidth="2"/>
+              <path d="M106 100v30m-14-15h28" stroke="#64213f" strokeWidth="2"/>
+              <rect x="172" y="100" width="28" height="30" rx="3" fill="#fbe0ec" stroke="#64213f" strokeWidth="2"/>
+              <path d="M186 100v30m-14-15h28" stroke="#64213f" strokeWidth="2"/>
+              <path d="M132 162v-34a14 14 0 0 1 28 0v34z" fill="#c45484" stroke="#64213f" strokeWidth="2" strokeLinejoin="round"/>
+              <circle cx="153" cy="146" r="2" fill="#fff8f3"/>
+              <rect x="238" y="96" width="72" height="44" rx="10" fill="#fff" stroke="#64213f" strokeWidth="2"/>
+              <path d="m238 118-12 7 12 7" fill="#fff" stroke="#64213f" strokeWidth="2" strokeLinejoin="round"/>
+              <text x="274" y="126" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="26" fill="#a33566">€</text>
+              <path d="M270 18c-12 0-21 9-21 21 0 15 21 35 21 35s21-20 21-35c0-12-9-21-21-21z" fill="#a33566" stroke="#64213f" strokeWidth="2" strokeLinejoin="round"/>
+              <circle cx="270" cy="39" r="7" fill="#fff8f3" stroke="#64213f" strokeWidth="2"/>
             </svg>
           </div>
         </section>
@@ -137,13 +138,19 @@ function App() {
                     <label htmlFor={field.name}>{field.label}</label>
                     <div className="input-wrap">
                       <span className="input-icon"><Icon name={field.icon} size={19} /></span>
-                      <input id={field.name} name={field.name} type={field.type} min={field.min} step={field.type === 'number' ? 1 : undefined} value={inputs[field.name]} onChange={handleChange} placeholder={field.placeholder} required />
+                      {field.type === 'select' ? (
+                        <select id={field.name} name={field.name} value={inputs[field.name]} onChange={handleChange} required>
+                          <option value="" disabled>{field.placeholder}</option>
+                          {field.options.map(option => <option key={option} value={option}>{option}</option>)}
+                        </select>
+                      ) : (
+                        <input id={field.name} name={field.name} type={field.type} min={field.min} step={field.type === 'number' ? 1 : undefined} value={inputs[field.name]} onChange={handleChange} placeholder={field.placeholder} required />
+                      )}
                       {field.unit && <span className="input-unit">{field.unit}</span>}
                     </div>
                   </div>
                 ))}
               </div>
-              <p className="field-note"><Icon name="info" size={17} /> Introduce la ubicación tal y como aparece en los datos del modelo.</p>
               <div className="form-actions">
                 <button className="button primary" type="submit" disabled={loading}>{loading ? 'Calculando…' : 'Calcular alquiler'} <Icon name="arrow" size={20} /></button>
                 <button className="button secondary" type="button" onClick={handleSave} disabled={loading}><Icon name="plus" size={19} /> Guardar vivienda</button>
