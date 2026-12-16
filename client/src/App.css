@@ -234,7 +234,8 @@
   color: #ae6284;
 }
 
-.input-wrap input {
+.input-wrap input,
+.input-wrap select {
   padding: 12px 0;
   border: 0;
   outline: 0;
@@ -656,7 +657,8 @@
     margin-top: 20px;
   }
 
-  .input-wrap input {
+  .input-wrap input,
+  .input-wrap select {
     font-size: 16px;
   }
 
