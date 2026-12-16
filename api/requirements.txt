@@ -1,7 +1,4 @@
-Flask
+flask
 flask-cors
 pandas
-scikit-learn
-scipy
-matplotlib
-plotly
+scikit-learn==1.9.1
