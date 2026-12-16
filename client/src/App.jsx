@@ -155,7 +155,7 @@ function App() {
           <section className="panel result-panel" aria-labelledby="result-title" aria-busy={loading}>
             <div className="panel-heading result-heading">
               <span className="panel-icon result-icon"><Icon name="chart" /></span>
-              <div><h2 id="result-title">Tu estimación</h2><p>Resultado del modelo predictivo</p></div>
+              <div><h2 id="result-title">Tu estimación</h2><p>Resultado del modelo predictivo.</p></div>
             </div>
             <div className="result-content" aria-live="polite">
               <span className="result-label">ALQUILER MENSUAL ESTIMADO</span>
