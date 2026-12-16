@@ -9,9 +9,10 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Código de la API y modelo entrenado
+# Código de la API, modelo entrenado y anuncios para la gráfica
 COPY app.py .
-COPY models/ ./models/
+COPY models/model.pkl ./models/
+COPY static/datos_graficas.csv.gz ./static/
 
 EXPOSE 5000
 
