@@ -5,12 +5,14 @@ function App() {
   const [inputs, setInputs] = useState({
     surface: '',
     bedrooms: '',
-    restrooms: ''
+    restrooms: '',
+    location_name: ''
   });
   const [multipleInputs, setMultipleInputs] = useState({
     surface: [],
     bedrooms: [],
-    restrooms: []
+    restrooms: [],
+    location_name: []
   });
 
   const [prediction, setPrediction] = useState(null);
@@ -45,16 +47,18 @@ function App() {
 
   const handleSave = async (e) => {
     e.preventDefault();
-    if(!inputs.surface || !inputs.bedrooms || !inputs.restrooms) return;
+    if(!inputs.surface || !inputs.bedrooms || !inputs.restrooms || !inputs.location_name) return;
     setMultipleInputs({
       surface: [...multipleInputs.surface, inputs.surface],
       bedrooms: [...multipleInputs.bedrooms, inputs.bedrooms],
-      restrooms: [...multipleInputs.restrooms, inputs.restrooms]
+      restrooms: [...multipleInputs.restrooms, inputs.restrooms],
+      location: [...multipleInputs.location_name, inputs.location_name]
     });
     setInputs({
       surface: '',
       bedrooms: '',
-      restrooms: ''
+      restrooms: '',
+      location_name: ''
     });
     
 
@@ -73,6 +77,9 @@ function App() {
 
         <label htmlFor="restrooms">Restrooms:</label>
         <input type="text" id="restrooms" name="restrooms" value={inputs.restrooms} onChange={handleChange} />
+
+         <label htmlFor="restrooms">Location:</label>
+        <input type="text" id="location" name="location_name" value={inputs.location_name} onChange={handleChange} />
 
         <button onClick={handleSave}>Save</button>
         <button type="submit">Predict</button>
