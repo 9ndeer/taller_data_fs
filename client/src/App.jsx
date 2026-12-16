@@ -193,7 +193,7 @@ function App() {
           ))}</ul> : <div className="saved-empty"><Icon name="bookmark" size={20} /><span>Todavía no has guardado ninguna vivienda.</span></div>}
         </section>
 
-        {graph?.data && <section className="panel graph-panel"><h2>Gráfica de resultados</h2><Plot data={graph.data} layout={{ ...graph.layout, autosize: true, paper_bgcolor: 'transparent', plot_bgcolor: 'transparent', font: { ...graph.layout?.font, family: 'system-ui, sans-serif', color: '#254b3b' } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: '100%', height: '360px' }} /></section>}
+        {graph?.data && <section className="panel graph-panel"><h2>Gráfica de resultados</h2><Plot data={graph.data} layout={{ ...graph.layout, autosize: true, paper_bgcolor: 'transparent', plot_bgcolor: 'transparent', font: { ...graph.layout?.font, family: 'system-ui, sans-serif', color: '#254b3b' } }} config={{ responsive: true, displaylogo: false }} useResizeHandler style={{ width: '100%', height: '500px' }} /></section>}
         <footer className="footer"><span>habita<span className="brand-dot">.</span> <span className="footer-divider">/</span> Taller Data &amp; Full Stack</span><span>Modelo de alquiler · España · 2022</span></footer>
       </main>
     </div>
