@@ -1,22 +1,19 @@
-# docker file for flask based api
+# API de predicción de precios de alquiler (Flask + scikit-learn)
 
-FROM python:3.10
+# Python 3.12: el modelo se entrenó con scikit-learn 1.9.1, que necesita Python 3.11 o superior
+FROM python:3.12-slim
 
-# set working directory
 WORKDIR /app
 
-# copy requirements.txt
+# Dependencias primero, para aprovechar la caché de Docker al reconstruir
 COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# install dependencies
-RUN pip install -r requirements.txt
+# Código de la API, modelo entrenado y anuncios para la gráfica
+COPY app.py .
+COPY models/model.pkl ./models/
+COPY static/datos_graficas.csv.gz ./static/
 
-# copy app
-COPY . .
-
-# expose port
 EXPOSE 5000
 
-# run app
 CMD ["python", "app.py"]
-
