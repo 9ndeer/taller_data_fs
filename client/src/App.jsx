@@ -28,8 +28,14 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const response = await fetch('http://localhost:5000/predict', {
-      method: 'POST',
+    const url = new URL("http://localhost:5000/predict");
+        url.searchParams.set("surface", surface);
+        url.searchParams.set("bedrooms", bedrooms);
+        url.searchParams.set("restrooms", restrooms);
+        url.searchParams.set("location_name", location_name);
+
+    const response = await fetch(url, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json'
       },
