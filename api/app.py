@@ -65,7 +65,7 @@ def predict():
             '¿Y si tuviera otros m²?',
             'Tu piso en otras provincias',
         ),
-        vertical_spacing=0.16, horizontal_spacing=0.12,
+        vertical_spacing=0.22, horizontal_spacing=0.16,  # separación entre gráficas
     )
 
     # 1. Indicador: tu precio, diferencia con la mediana y zona habitual (P25–P75)
@@ -96,7 +96,9 @@ def predict():
     colores = ['crimson' if p == provincia else 'steelblue' for p in seleccion.index]
     fig.add_trace(go.Bar(x=seleccion.tolist(), y=seleccion.index.tolist(), orientation='h',
                          marker_color=colores, text=[euros(v) for v in seleccion],
-                         textposition='outside', name='Provincias'), row=2, col=2)
+                         textposition='outside', textfont=dict(size=11), constraintext='none',
+                         cliponaxis=False, name='Provincias'), row=2, col=2)
+    fig.update_yaxes(dtick=1, tickfont=dict(size=11), row=2, col=2)  # que salgan todas las provincias
 
     fig.update_xaxes(title_text='Precio (€)', range=[0, max(precio, anuncios.quantile(0.99)) * 1.1], row=1, col=2)
     fig.update_yaxes(title_text='Anuncios', row=1, col=2)
@@ -104,9 +106,9 @@ def predict():
     fig.update_yaxes(title_text='Precio estimado (€)', row=2, col=1)
     fig.update_xaxes(title_text='Precio estimado (€)', range=[0, seleccion.max() * 1.25], row=2, col=2)
     fig.update_layout(
-        title=f'Precio estimado: {euros(precio)} · {superficie} m², {habitaciones} hab., {banos} baños en {provincia}',
-        height=850, showlegend=False, separators=',.', bargap=0.05,
-        margin=dict(t=120),
+        title=f'Precio estimado: {euros(precio)} · {superficie} m², {habitaciones} hab., {banos} baño{"s" if banos != 1 else ""} en {provincia}',
+        height=900, showlegend=False, separators=',.', bargap=0.05,
+        margin=dict(t=100, b=60, l=60, r=40),
     )
     fig.update_annotations(yshift=14)  # separa los títulos de las gráficas
 
